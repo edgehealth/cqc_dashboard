@@ -92,11 +92,11 @@ test('figures written into the prose agree with the data', () => {
   for (const name of [...names((c) => c.rating === 'Outstanding'), ...names((c) => c.rating === 'Inadequate'), ...names((c) => c.stale)]) assert.ok(method.includes(name), 'method page should name ' + name);
   // Findings on the overview that are written by hand.
   const overview = text('index.html');
-  assert.ok(overview.includes('In all ' + count((c) => c.s[0] === 1) + ' councils that scored 1'), 'overview: councils scoring 1 on assessing needs');
+  assert.ok(overview.includes('In most of the ' + count((c) => c.s[0] === 1) + ' councils that scored 1'), 'overview: councils scoring 1 on assessing needs');
   const outstanding = names((c) => c.rating === 'Outstanding');
   assert.ok(outstanding.every((name) => overview.includes(name)), 'overview names every outstanding council');
   assert.ok(councils.filter((c) => c.rating === 'Outstanding').every((c) => c.s[4] === 4 && c.s[7] === 4), 'outstanding councils all scored 4 on partnerships and governance');
   assert.deepEqual(names((c) => c.s[0] === 4), ['Wigan'], 'Wigan is the only council scoring 4 on assessing needs');
   assert.ok(text('statements.html').length > 0);
-  assert.ok(statements[0].intro.includes('In all ' + count((c) => c.s[0] === 1) + ' councils that scored 1'), 'assessing needs key finding');
+  assert.ok(statements[0].intro.includes('In most of the ' + count((c) => c.s[0] === 1) + ' councils that scored 1'), 'assessing needs key finding');
 });
