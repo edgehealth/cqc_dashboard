@@ -21,6 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Learning from CQC local authority assessments. Edge Health.">
 <meta name="twitter:card" content="summary_large_image">
+<script src="./data/councils.js"></script>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
@@ -63,7 +64,7 @@ a{color:#0E55DE}a:hover{color:#242140}
     </section>
     <section style="display: flex; flex-direction: column; gap: 10px; padding-top: 24px; border-top: 1px solid #D6D3DE">
       <h2 style="margin: 0; font-size: 22px; font-weight: 400">Coverage</h2>
-      <ol style="margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.7; color: #5C5975"><li>The analysis uses all 152 local authority assessment reports CQC had published, from May 2024 to November 2026. Rutland is the only council whose report has not yet been published.</li><li>The councils include 4 rated outstanding (Barking and Dagenham, Camden, Kensington and Chelsea, and Wigan), 93 rated good, 52 rated requires improvement and 3 rated inadequate (Blackpool, East Riding of Yorkshire, and Salford).</li><li>Bexley’s report says the council has asked CQC to review one or more of its ratings. Its scores are shown as published.</li><li>All figures on this site, including the ratings split and averages, are calculated from these 152 reports. Data is as at 19 November 2026.</li></ol>
+      <ol style="margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.7; color: #5C5975"><li>The analysis uses all 152 local authority assessment reports CQC had published, from May 2024 to November 2026. Rutland is the only council whose report has not yet been published.</li><li>The councils include 4 rated outstanding (Barking and Dagenham, Camden, Kensington and Chelsea, and Wigan), 93 rated good, 52 rated requires improvement and 3 rated inadequate (Blackpool, East Riding of Yorkshire, and Salford).</li><sc-if value="{{hasStale}}" hint-placeholder-val="{{ false }}"><li>Where CQC has replaced a report with a newer one, the earlier report has been used and flagged. This applies to {{staleNames}}.</li></sc-if><li>Bexley’s report says the council has asked CQC to review one or more of its ratings. Its scores are shown as published.</li><li>All figures on this site, including the ratings split and averages, are calculated from these 152 reports. Data is as at 19 November 2026.</li></ol>
     </section>
     <section style="display: flex; flex-direction: column; gap: 10px; padding-top: 24px; border-top: 1px solid #D6D3DE">
       <h2 style="margin: 0; font-size: 22px; font-weight: 400">Scores</h2>
@@ -104,7 +105,12 @@ a{color:#0E55DE}a:hover{color:#242140}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  renderVals() {
+    // Councils whose report CQC has since replaced (flagged with stale: true in data/councils.js).
+    const stale = COUNCILS.filter((c) => c.stale).map((c) => c.n);
+    const staleNames = stale.length > 1 ? stale.slice(0, -1).join(', ') + ' and ' + stale[stale.length - 1] : stale.join('');
+    return { hasStale: stale.length > 0, staleNames };
+  }
 }
 </script>
 </body>

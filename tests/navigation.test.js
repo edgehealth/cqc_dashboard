@@ -126,6 +126,23 @@ test('headline figures follow the data when the data changes', async () => {
   assert.ok((await page.locator('[aria-live="polite"]').innerText()).includes(' of ' + n + ' councils scored'));
 });
 
+test('the method page names councils using a superseded report, from the data', async () => {
+  const note = 'Where CQC has replaced a report with a newer one';
+  await open('method.html');
+  const now = await page.locator('main').innerText();
+  const stale = councils.filter((c) => c.stale).map((c) => c.n);
+  if (stale.length) assert.ok(now.includes(note) && stale.every((n) => now.includes(n)), 'note should name ' + stale.join(', '));
+  else assert.ok(!now.includes(note), 'no council is flagged, so the note should not show');
+  // Flag two councils and check the note appears, naming both.
+  const file = dataScripts('method.html').find((src) => /^const COUNCILS = /m.test(read(src)));
+  assert.ok(file, 'the method page should load council data from a shared file');
+  const flagged = councils.map((c, i) => ({ ...c, stale: i === 0 || i === 1 }));
+  await page.route('**/' + file, (route) => route.fulfill({ contentType: 'application/javascript', body: 'const COUNCILS = ' + JSON.stringify(flagged) + ';' }));
+  await open('method.html');
+  const text = await page.locator('main').innerText();
+  assert.ok(text.includes(note + ', the earlier report has been used and flagged. This applies to ' + councils[0].n + ' and ' + councils[1].n + '.'), text.slice(0, 2000));
+});
+
 test('heatmap column titles fit inside their columns at every width', async () => {
   for (const width of [390, 768, 1000, 1280, 1440]) {
     await page.setViewportSize({ width, height: 800 });
