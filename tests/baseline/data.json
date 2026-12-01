@@ -1,13 +1,13 @@
 {
- "COUNCILS": "e0e1e74d03bfa835087ef6dcd9afbace53b178662068770c3189d944ebd1caee",
- "STATEMENTS": "e6cbd57bc8c959a7bb09c165930904f559b171ae74f0ad72786cbf1fee9b9284",
+ "COUNCILS": "2cbd5a4916cc5a9f12e5caaaaa3ae526ce069c448c6771fdf77e727d6e6137e5",
+ "STATEMENTS": "c0b96f3bc03d6511387a6cd13edb4de917878569ceb63974ee650042839c575a",
  "STATEMENTS_without_intro": "ff25fffe54fc6c152e6f55aac3f41adb5ee144039395d6ffd3b9ad2b293f6110",
- "POOL": "a2481d8fe506f9f045a2d42779594b76d2c9230e2fa40020b9faa3446e8c4017",
- "QUOTES": "51039883e7c9082992d399de7bc16d9222880c12c81cd8b5d2234540bddfec24",
+ "POOL": "d14de26dea69d908ccca1aa268fe12bf54177189e46e13cc6b3948a7dca8e416",
+ "QUOTES": "56f1d81ade4452de1eac03e951744b5a74ff4c885b1db21285d06d9b402a801e",
  "counts": {
   "councils": 152,
   "statements": 9,
-  "examples": 2255,
-  "quotes": 1888
+  "examples": 2282,
+  "quotes": 1861
  }
 }
