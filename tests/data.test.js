@@ -89,7 +89,9 @@ test('figures written into the prose agree with the data', () => {
   for (const [rating, word] of [['Outstanding', 'rated outstanding'], ['Good', 'rated good'], ['Requires improvement', 'rated requires improvement'], ['Inadequate', 'rated inadequate']]) {
     assert.ok(method.includes(count((c) => c.rating === rating) + ' ' + word), 'method page count for ' + rating);
   }
-  for (const name of [...names((c) => c.rating === 'Outstanding'), ...names((c) => c.rating === 'Inadequate'), ...names((c) => c.stale)]) assert.ok(method.includes(name), 'method page should name ' + name);
+  for (const name of [...names((c) => c.rating === 'Outstanding'), ...names((c) => c.rating === 'Inadequate')]) assert.ok(method.includes(name), 'method page should name ' + name);
+  // Councils using a superseded report are named on the method page from the data (checked in navigation.test.js).
+  assert.ok(read('method.html').includes('{{staleNames}}'), 'method page should list superseded reports from the data');
   // Findings on the overview that are written by hand.
   const overview = text('index.html');
   assert.ok(overview.includes('In most of the ' + count((c) => c.s[0] === 1) + ' councils that scored 1'), 'overview: councils scoring 1 on assessing needs');
