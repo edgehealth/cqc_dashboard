@@ -155,3 +155,19 @@ test('heatmap column titles fit inside their columns at every width', async () =
     assert.deepEqual(overflowing, [], 'at ' + width + 'px wide');
   }
 });
+
+test('visit counts name the council, region or statement, and follow switches within a page', async () => {
+  const counted = [];
+  // The counter ignores local addresses unless told otherwise; answer its requests here so nothing is sent.
+  await page.addInitScript(() => { window.goatcounter = { allow_local: true }; });
+  await page.route('https://edgehealthltd.goatcounter.com/count?*', (route) => { counted.push(new URL(route.request().url()).searchParams.get('p')); return route.fulfill({ contentType: 'image/gif', body: '' }); });
+  const next = async (n) => { for (let i = 0; i < 50 && counted.length < n; i++) await settle(); };
+  await open('council.html#wigan'); await next(1);
+  await page.evaluate(() => { location.hash = 'salford'; }); await next(2);
+  await page.selectOption('#council-select', 'Leeds'); await next(3);
+  await open('index.html#london'); await next(4);
+  await open('statements.html'); await next(5);
+  await open('method.html'); await next(6);
+  await settle();
+  assert.deepEqual(counted, ['/council.html#wigan', '/council.html#salford', '/council.html#leeds', '/index.html#london', '/statements.html', '/method.html']);
+});
